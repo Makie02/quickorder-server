@@ -18,10 +18,9 @@ const server = http.createServer(app);
 
 const io = new Server(server, {
   cors: { origin: '*', methods: ['GET', 'POST'] },
-  // Lightweight settings para mabilis kahit mahinang net
   pingTimeout: 10000,
   pingInterval: 5000,
-  transports: ['websocket', 'polling'],
+  transports: ['websocket'], // ← websocket ONLY
 });
 
 app.use(cors());
