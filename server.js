@@ -16,11 +16,17 @@ const cors = require('cors');
 const app = express();
 const server = http.createServer(app);
 
+// Palitan ang io config:
 const io = new Server(server, {
-  cors: { origin: '*', methods: ['GET', 'POST'] },
-  pingTimeout: 10000,
-  pingInterval: 5000,
-  transports: ['websocket'], // ← websocket ONLY
+  cors: { 
+    origin: '*', 
+    methods: ['GET', 'POST'] 
+  },
+  pingTimeout: 60000,
+  pingInterval: 25000,
+  transports: ['polling', 'websocket'], // ← polling MUNA, websocket second
+  allowUpgrades: true,
+  upgradeTimeout: 30000,
 });
 
 app.use(cors());
